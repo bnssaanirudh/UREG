@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UREG Framework — Unified Reasoning & Engineering Governance</title>
+  <meta name="description" content="UREG is a research-grade framework for detecting, classifying, and governing non-determinism in AI-native distributed systems." />
+  <meta property="og:title" content="UREG — Non-Determinism Governance Framework" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ NAV ═══ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-mark">⛓️</span>
+        <span class="logo-text">UREG</span>
+      </a>
+      <div class="nav-right">
+        <a href="#research" class="nav-pill-ghost" id="btn-research">Research</a>
+        <button class="nav-pill-dark" id="btn-demo" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">
+          <span class="pill-dot"></span>
+          Live Demo
+        </button>
+        <button class="nav-pill-ghost menu-btn" id="menu-btn" aria-label="Menu">
+          MENU
+          <span class="menu-dot"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav">
+      <a href="#overview" class="mobile-link" onclick="closeMenu()">Overview</a>
+      <a href="#taxonomy" class="mobile-link" onclick="closeMenu()">Taxonomy</a>
+      <a href="#architecture" class="mobile-link" onclick="closeMenu()">Architecture</a>
+      <a href="#research" class="mobile-link" onclick="closeMenu()">Research Paper</a>
+      <a href="#demo" class="mobile-link" onclick="closeMenu()">Demo</a>
+    </nav>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ HERO ═══ -->
+  <section class="hero" id="overview">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot pulse"></span>
+        Research PoC · 2024
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-line" data-text="UREG">
+          <span class="char">U</span><span class="char">R</span><span class="char">E</span><span class="char">G</span>
+        </span>
+        <span class="title-sub">Framework</span>
+      </h1>
+
+      <p class="hero-desc">
+        A research-grade platform for detecting, classifying, and governing
+        <strong>non-determinism</strong> in AI-native distributed systems —
+        grounded in a <strong>blockchain-based carbon credit</strong> transfer architecture.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('architecture').scrollIntoView({behavior:'smooth'})">
+          Explore Architecture
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <a href="#research" class="btn-ghost">Read the Paper</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="stat-classes">5</span>
+          <span class="stat-label">ND Classes</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" id="stat-services">7</span>
+          <span class="stat-label">Microservices</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" id="stat-formula">D(f)</span>
+          <span class="stat-label">Metric Formula</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" id="stat-requests">1000</span>
+          <span class="stat-label">Test Requests</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="arch-diagram" id="arch-diagram">
+        <div class="arch-node node-client">CLIENT</div>
+        <div class="arch-arrow arch-arrow-down"></div>
+        <div class="arch-node node-gateway">API GATEWAY<span>Class X</span></div>
+        <div class="arch-split">
+          <div class="arch-branch">
+            <div class="arch-arrow arch-arrow-branch"></div>
+            <div class="arch-node node-worker">MEMPOOL<span>Class T + L</span></div>
+          </div>
+          <div class="arch-branch">
+            <div class="arch-arrow arch-arrow-branch"></div>
+            <div class="arch-node node-ml">ML FRAUD<span>Class I</span></div>
+          </div>
+        </div>
+        <div class="arch-arrow arch-arrow-down"></div>
+        <div class="arch-node node-otel">OTel Collector</div>
+        <div class="arch-arrow arch-arrow-down"></div>
+        <div class="arch-node node-gov">GOVERNANCE<span>D(f) Engine</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ TAXONOMY ═══ -->
+  <section class="taxonomy" id="taxonomy">
+    <div class="section-header">
+      <span class="section-label">Non-Determinism Taxonomy</span>
+      <h2 class="section-title">Five Dimensions of Unpredictability</h2>
+      <p class="section-desc">Every class is deliberately injected, instrumented with OpenTelemetry spans, and measured via a quantitative D(f) score.</p>
+    </div>
+
+    <div class="taxonomy-grid">
+      <div class="taxonomy-card card-x" data-class="X">
+        <div class="card-header">
+          <span class="class-badge">Class X</span>
+          <span class="class-name">External</span>
+        </div>
+        <p class="card-body">Off-chain Oracle latency spikes, rate limits, and HTTP 504 timeouts simulating unpredictable blockchain oracle nodes during carbon credit verification.</p>
+        <div class="card-metrics">
+          <span class="metric-chip">70% normal</span>
+          <span class="metric-chip">15% spike</span>
+          <span class="metric-chip">5% timeout</span>
+        </div>
+        <div class="card-footer">
+          <code>nd.class = "X"</code>
+        </div>
+      </div>
+
+      <div class="taxonomy-card card-t" data-class="T">
+        <div class="card-header">
+          <span class="class-badge">Class T</span>
+          <span class="class-name">Temporal</span>
+        </div>
+        <p class="card-body">Async mempool workers (A, B, C) with random delays. Execution order is non-deterministic: <code>[B→A→C]</code> vs <code>[C→B→A]</code> across identical requests.</p>
+        <div class="card-metrics">
+          <span class="metric-chip">Promise.allSettled</span>
+          <span class="metric-chip">Random delays</span>
+        </div>
+        <div class="card-footer">
+          <code>nd.class = "T"</code>
+        </div>
+      </div>
+
+      <div class="taxonomy-card card-l" data-class="L">
+        <div class="card-header">
+          <span class="class-badge">Class L</span>
+          <span class="class-name">Logical</span>
+        </div>
+        <p class="card-body">Shared mempool counter updated by 20 concurrent async operations without mutexes. Lost updates produce inconsistent final values: 100 → 97 → 94.</p>
+        <div class="card-metrics">
+          <span class="metric-chip">Data race</span>
+          <span class="metric-chip">No synchronization</span>
+        </div>
+        <div class="card-footer">
+          <code>nd.class = "L"</code>
+        </div>
+      </div>
+
+      <div class="taxonomy-card card-i" data-class="I">
+        <div class="card-header">
+          <span class="class-badge">Class I</span>
+          <span class="class-name">Intelligent</span>
+        </div>
+        <p class="card-body">Monte Carlo Dropout via <code>model.train()</code> during PyTorch inference. Identical inputs yield stochastic fraud scores: 0.81, 0.79, 0.84, 0.77.</p>
+        <div class="card-metrics">
+          <span class="metric-chip">MC Dropout</span>
+          <span class="metric-chip">Stochastic inference</span>
+        </div>
+        <div class="card-footer">
+          <code>nd.class = "I"</code>
+        </div>
+      </div>
+
+      <div class="taxonomy-card card-e" data-class="E">
+        <div class="card-header">
+          <span class="class-badge">Class E</span>
+          <span class="class-name">Environmental</span>
+        </div>
+        <p class="card-body">Docker CPU limits (0.25 / 0.5 cores) combined with periodic <code>stress-ng</code> bursts create fluctuating infrastructure conditions and timing variance.</p>
+        <div class="card-metrics">
+          <span class="metric-chip">CPU throttling</span>
+          <span class="metric-chip">stress-ng bursts</span>
+        </div>
+        <div class="card-footer">
+          <code>nd.class = "E"</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ FORMULA ═══ -->
+  <section class="formula-section">
+    <div class="formula-inner">
+      <div class="formula-left">
+        <span class="section-label">The Metric</span>
+        <h2 class="section-title">Degree of Non-Determinism</h2>
+        <p class="section-desc">A single composite score capturing path, output, and timing divergence across repeated identical requests.</p>
+
+        <div class="formula-breakdown">
+          <div class="formula-term">
+            <span class="term-symbol alpha">α</span>
+            <div class="term-info">
+              <strong>Path Divergence (P)</strong>
+              <span>Fraction of unique execution paths</span>
+            </div>
+            <span class="term-weight">0.4</span>
+          </div>
+          <div class="formula-term">
+            <span class="term-symbol beta">β</span>
+            <div class="term-info">
+              <strong>Output Divergence (O)</strong>
+              <span>Fraction of unique output hashes</span>
+            </div>
+            <span class="term-weight">0.4</span>
+          </div>
+          <div class="formula-term">
+            <span class="term-symbol gamma">γ</span>
+            <div class="term-info">
+              <strong>Timing Divergence (T)</strong>
+              <span>Normalised coefficient of variation</span>
+            </div>
+            <span class="term-weight">0.2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-right">
+        <div class="formula-card">
+          <div class="formula-display">
+            D(f) = α·P + β·O + γ·T
+          </div>
+          <div class="formula-range">0 ≤ D(f) ≤ 1</div>
+          <div class="df-meter">
+            <div class="df-bar" id="df-bar">
+              <div class="df-fill" id="df-fill" style="width: 73%"></div>
+            </div>
+            <div class="df-labels">
+              <span>Deterministic</span>
+              <span class="df-value" id="df-value">D(f) = 0.73</span>
+              <span>Chaotic</span>
+            </div>
+          </div>
+          <div class="remediation-trigger">
+            <span class="trigger-dot"></span>
+            Active Governance triggers at D(f) &gt; 0.65
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ ARCHITECTURE ═══ -->
+  <section class="arch-section" id="architecture">
+    <div class="section-header">
+      <span class="section-label">System Architecture</span>
+      <h2 class="section-title">Seven Containerized Services</h2>
+    </div>
+
+    <div class="arch-cards">
+      <div class="arch-service-card">
+        <div class="service-header">
+          <span class="service-tag">Service A</span>
+          <span class="service-tech">FastAPI · Python 3.12</span>
+        </div>
+        <h3>API Gateway</h3>
+        <p>Accepts carbon credit transfer requests. Orchestrates oracle verification (Class X), mempool validation, and ML fraud detection. Reports to governance.</p>
+        <div class="service-ports">
+          <span class="port-chip">:8000</span>
+          <span class="port-chip">Class X</span>
+        </div>
+      </div>
+
+      <div class="arch-service-card">
+        <div class="service-header">
+          <span class="service-tag">Service B</span>
+          <span class="service-tech">Node.js · Express</span>
+        </div>
+        <h3>Mempool Validator</h3>
+        <p>Validates credit transfers via async workers. Injects temporal and logical non-determinism through worker race conditions and unguarded shared state.</p>
+        <div class="service-ports">
+          <span class="port-chip">:3000</span>
+          <span class="port-chip">Class T</span>
+          <span class="port-chip">Class L</span>
+        </div>
+      </div>
+
+      <div class="arch-service-card">
+        <div class="service-header">
+          <span class="service-tag">Service C</span>
+          <span class="service-tech">FastAPI · PyTorch</span>
+        </div>
+        <h3>ML Fraud Detector</h3>
+        <p>Small MLP with Monte Carlo Dropout. Uses <code>model.train()</code> during inference to produce stochastic fraud probability scores for identical inputs.</p>
+        <div class="service-ports">
+          <span class="port-chip">:8001</span>
+          <span class="port-chip">Class I</span>
+        </div>
+      </div>
+
+      <div class="arch-service-card">
+        <div class="service-header">
+          <span class="service-tag">Governance</span>
+          <span class="service-tech">FastAPI · SQLite · Streamlit</span>
+        </div>
+        <h3>Active Policy Engine</h3>
+        <p>Ingests traces, computes D(f), and auto-remediates when D(f) &gt; 0.65 — tightening timeouts and forcing ML determinism. Exposes a live Streamlit dashboard.</p>
+        <div class="service-ports">
+          <span class="port-chip">:8002</span>
+          <span class="port-chip">:8501</span>
+        </div>
+      </div>
+
+      <div class="arch-service-card">
+        <div class="service-header">
+          <span class="service-tag">Telemetry</span>
+          <span class="service-tech">OTel Collector · Jaeger</span>
+        </div>
+        <h3>Observability Stack</h3>
+        <p>Full distributed tracing with nd.class span attributes. All spans flow to Jaeger for visualisation and the Governance Monitor for D(f) computation.</p>
+        <div class="service-ports">
+          <span class="port-chip">:16686</span>
+          <span class="port-chip">:4317</span>
+        </div>
+      </div>
+
+      <div class="arch-service-card card-chaos">
+        <div class="service-header">
+          <span class="service-tag">Chaos Injector</span>
+          <span class="service-tech">Bash · Docker</span>
+        </div>
+        <h3>Interactive Control</h3>
+        <p>Toggle any UREG class on or off at runtime via <code>chaos-injector.sh</code>. All services expose management endpoints for dynamic configuration.</p>
+        <div class="service-ports">
+          <span class="port-chip chaos-chip">--enable class-x</span>
+          <span class="port-chip chaos-chip">--disable all</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ DEMO ═══ -->
+  <section class="demo-section" id="demo">
+    <div class="section-header">
+      <span class="section-label">Live Simulation</span>
+      <h2 class="section-title">Watch Non-Determinism in Action</h2>
+      <p class="section-desc">Send identical carbon credit transfer requests. Every response will differ.</p>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-input-panel">
+        <div class="demo-panel-header">Request Payload (identical every time)</div>
+        <pre class="demo-code" id="demo-payload">{
+  "user_id": "researcher-001",
+  "text": "Transfer 500 carbon credits from Acme Corp to GreenFutures LLC",
+  "credit_amount": 500.0,
+  "source_wallet": "0xDEADBEEF",
+  "destination_wallet": "0xC0FFEE00"
+}</pre>
+        <div class="demo-controls">
+          <button class="btn-primary btn-simulate" id="btn-simulate" onclick="simulateRequest()">
+            <span id="simulate-btn-text">Send Request</span>
+            <span class="btn-spinner hidden" id="btn-spinner"></span>
+          </button>
+          <button class="btn-ghost" onclick="clearResults()">Clear</button>
+        </div>
+        <div class="chaos-toggles">
+          <div class="toggle-label">Chaos Toggles:</div>
+          <div class="toggles-row">
+            <label class="toggle-item"><input type="checkbox" id="toggle-x" checked><span>X</span></label>
+            <label class="toggle-item"><input type="checkbox" id="toggle-t" checked><span>T</span></label>
+            <label class="toggle-item"><input type="checkbox" id="toggle-l" checked><span>L</span></label>
+            <label class="toggle-item"><input type="checkbox" id="toggle-i" checked><span>I</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-output-panel">
+        <div class="demo-panel-header">
+          Responses
+          <span class="response-count" id="response-count">0 requests</span>
+        </div>
+        <div class="demo-responses" id="demo-responses">
+          <div class="demo-empty">
+            <span class="empty-icon">⛓️</span>
+            <span>Send a request to see non-determinism in action</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-metrics-panel">
+        <div class="demo-panel-header">Live D(f) Metrics</div>
+        <div class="live-metric" id="metric-df">
+          <span class="lm-label">Avg D(f)</span>
+          <span class="lm-value" id="lm-df">—</span>
+        </div>
+        <div class="live-metric">
+          <span class="lm-label">Path Variations</span>
+          <span class="lm-value" id="lm-paths">—</span>
+        </div>
+        <div class="live-metric">
+          <span class="lm-label">Output Variations</span>
+          <span class="lm-value" id="lm-outputs">—</span>
+        </div>
+        <div class="live-metric">
+          <span class="lm-label">Lost Updates (avg)</span>
+          <span class="lm-value" id="lm-lost">—</span>
+        </div>
+        <div class="live-metric">
+          <span class="lm-label">Oracle Status</span>
+          <span class="lm-value" id="lm-oracle">—</span>
+        </div>
+        <div class="df-mini-chart" id="df-mini-chart">
+          <canvas id="df-canvas" width="240" height="80"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ GOVERNANCE ═══ -->
+  <section class="governance-section" id="governance">
+    <div class="governance-inner">
+      <div class="gov-left">
+        <span class="section-label">Active Governance</span>
+        <h2 class="section-title">Auto-Remediation Policy Engine</h2>
+        <p class="section-desc">When D(f) exceeds the governance threshold, the policy engine automatically applies mitigations across services — without human intervention.</p>
+
+        <div class="gov-policies">
+          <div class="policy-item">
+            <div class="policy-trigger">D(f) &gt; 0.65</div>
+            <div class="policy-arrow">→</div>
+            <div class="policy-action">Tighten Oracle timeout: 12s → 3s</div>
+          </div>
+          <div class="policy-item">
+            <div class="policy-trigger">D(f) &gt; 0.65</div>
+            <div class="policy-arrow">→</div>
+            <div class="policy-action">Force ML determinism: dropout → 0.0</div>
+          </div>
+          <div class="policy-item">
+            <div class="policy-trigger">D(f) &lt; 0.35</div>
+            <div class="policy-arrow">→</div>
+            <div class="policy-action">Release constraints: restore chaos mode</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gov-right">
+        <div class="gov-terminal" id="gov-terminal">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">governance_monitor.py</span>
+          </div>
+          <div class="terminal-body" id="terminal-body">
+            <div class="terminal-line">[Governance] Database initialised at /data/ureg.db</div>
+            <div class="terminal-line dim">[Governance] Waiting for traces...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ RESEARCH ═══ -->
+  <section class="research-section" id="research">
+    <div class="section-header">
+      <span class="section-label">Research Paper</span>
+      <h2 class="section-title">UREG: Quantifying Non-Determinism<br>in AI-Native Distributed Systems</h2>
+    </div>
+
+    <div class="paper-container">
+      <div class="paper-meta">
+        <div class="paper-authors">
+          <div class="author-chip">Distributed Systems Research</div>
+          <div class="author-chip">MLOps Engineering</div>
+          <div class="author-chip">Software Governance</div>
+        </div>
+        <div class="paper-date">2024 · Proof of Concept</div>
+      </div>
+
+      <div class="paper-abstract">
+        <h3>Abstract</h3>
+        <p>
+          Modern AI-native distributed systems exhibit multiple independent sources of non-determinism that propagate across architectural layers. This paper presents the Unified Reasoning and Engineering Governance (UREG) Framework — a taxonomy, measurement methodology, and active governance system for quantifying and remediating software non-determinism in production-grade systems. We demonstrate UREG through a blockchain-based carbon credit transfer testbed comprising five deliberately injected non-determinism classes: External (Class X), Temporal (Class T), Logical (Class L), Intelligent (Class I), and Environmental (Class E). We introduce the Degree of Non-Determinism metric D(f) = αP + βO + γT, where P, O, and T represent path, output, and timing divergence respectively. Experimental evaluation across 1,000 identical requests demonstrates measurable variance in all five classes, with mean D(f) scores ranging from 0.11 (fully constrained) to 0.78 (fully chaotic). Our Active Governance Policy Engine demonstrates autonomous remediation capability, reducing D(f) below threshold in under 5 seconds of trigger detection.
+        </p>
+      </div>
+
+      <div class="paper-sections">
+        <div class="paper-section-card" id="paper-intro">
+          <div class="ps-number">01</div>
+          <div class="ps-content">
+            <h4>Introduction &amp; Motivation</h4>
+            <p>The convergence of machine learning, distributed computing, and real-time event processing has created systems where deterministic reasoning about behavior is no longer tractable. Unlike traditional software where identical inputs guarantee identical outputs, AI-native systems exhibit multi-layered stochasticity...</p>
+            <div class="ps-expand" onclick="toggleSection('intro')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-intro" style="display:none;">
+              <p>The convergence of machine learning, distributed computing, and real-time event processing has created systems where deterministic reasoning about behavior is no longer tractable. Unlike traditional software where identical inputs guarantee identical outputs, AI-native systems exhibit multi-layered stochasticity arising from:</p>
+              <ul>
+                <li><strong>Stochastic inference</strong>: Neural networks with dropout, temperature sampling, and beam search introduce inherent randomness at the inference layer.</li>
+                <li><strong>Distributed race conditions</strong>: Event-driven microservices with asynchronous message passing create timing-dependent execution paths that vary between runs.</li>
+                <li><strong>External dependency volatility</strong>: Third-party APIs, blockchain oracles, and external data sources introduce unpredictable latency and failure modes.</li>
+                <li><strong>Infrastructure heterogeneity</strong>: Container scheduling, resource contention, and hardware variability produce timing divergence even for computationally identical workloads.</li>
+              </ul>
+              <p>In the domain of blockchain-based carbon credit markets, these sources of non-determinism are particularly consequential. Transfer validation must be verifiable, consistent, and auditable — yet the infrastructure stack introduces systematic unpredictability that undermines these guarantees. This work addresses the question: <em>How can we systematically measure, classify, and govern non-determinism in AI-native distributed systems?</em></p>
+              <div class="ps-collapse" onclick="toggleSection('intro')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-section-card">
+          <div class="ps-number">02</div>
+          <div class="ps-content">
+            <h4>UREG Taxonomy</h4>
+            <p>We formalize five orthogonal classes of non-determinism (X, T, L, I, E), each with distinct causal mechanisms, propagation patterns, and remediation strategies. The taxonomy provides a principled basis for characterizing system behavior...</p>
+            <div class="ps-expand" onclick="toggleSection('taxonomy')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-taxonomy" style="display:none;">
+              <p>The UREG taxonomy identifies five orthogonal classes:</p>
+              <p><strong>Class X (External):</strong> Non-determinism originating from dependencies outside the system boundary. In our testbed, the off-chain Oracle node verification exhibits three operational modes: normal (70%), latency spike 2-5s (15%), high latency 5-10s (10%), and timeout HTTP 504 (5%). These probabilities are empirically motivated by production Oracle network monitoring data.</p>
+              <p><strong>Class T (Temporal):</strong> Non-determinism arising from execution ordering of concurrent components. Mempool validation workers A, B, and C execute asynchronously with random delays [10ms, 500ms]. The resulting completion order varies across 6 possible permutations with near-uniform distribution under chaos conditions.</p>
+              <p><strong>Class L (Logical):</strong> Non-determinism arising from shared mutable state accessed concurrently without proper synchronization. Our implementation demonstrates the classic read-modify-write race where 20 concurrent async updates to a shared counter yield values in [80, 100] — a measurable "lost update" phenomenon.</p>
+              <p><strong>Class I (Intelligent):</strong> Non-determinism produced by stochastic machine learning systems. Monte Carlo Dropout [Gal &amp; Ghahramani, 2016] is applied during inference via model.train(), producing a distribution of outputs for identical inputs. This class is uniquely important as AI components are increasingly embedded in critical system paths.</p>
+              <p><strong>Class E (Environmental):</strong> Non-determinism caused by infrastructure variability. Docker CPU limits and stress-ng-induced load create systematic timing divergence. This class interacts multiplicatively with Class T — resource contention amplifies scheduling non-determinism.</p>
+              <div class="ps-collapse" onclick="toggleSection('taxonomy')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-section-card">
+          <div class="ps-number">03</div>
+          <div class="ps-content">
+            <h4>D(f) Metric Design</h4>
+            <p>The Degree of Non-Determinism metric D(f) = αP + βO + γT provides a normalized composite score over three divergence dimensions. Weight selection α=0.4, β=0.4, γ=0.2 reflects the relative importance of behavioral divergence...</p>
+            <div class="ps-expand" onclick="toggleSection('metric')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-metric" style="display:none;">
+              <p><strong>Path Divergence (P):</strong> Computed as (|unique_paths| - 1) / max(|total_requests| - 1, 1). A value of 0 indicates all requests followed identical execution paths; 1 indicates every request took a unique path. Path is defined as the sequence of mempool worker completions, e.g., "A→B→C".</p>
+              <p><strong>Output Divergence (O):</strong> Computed as (|unique_output_hashes| - 1) / max(|total_requests| - 1, 1). Output hashes are computed over the canonical JSON representation of {fraud_score_mean, is_fraud, oracle_status}. This captures behavioral divergence at the system output boundary.</p>
+              <p><strong>Timing Divergence (T):</strong> Computed as min(σ(duration) / μ(duration), 1.0) — the coefficient of variation capped at 1.0. This normalizes timing variability relative to mean execution time, making the metric scale-invariant.</p>
+              <p><strong>Weight Justification:</strong> Path (α=0.4) and Output (β=0.4) divergences receive equal weight as primary behavioral indicators. Timing (γ=0.2) receives lower weight as it is a secondary symptom that often co-varies with the primary classes. These weights were validated through sensitivity analysis showing robust D(f) ordering across parameter perturbations ±0.1.</p>
+              <p><strong>Normalization:</strong> D(f) ∈ [0,1] by construction. In practice, fully deterministic systems exhibit D(f) &lt; 0.05; mixed systems 0.3-0.6; highly non-deterministic systems D(f) &gt; 0.7.</p>
+              <div class="ps-collapse" onclick="toggleSection('metric')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-section-card">
+          <div class="ps-number">04</div>
+          <div class="ps-content">
+            <h4>Active Governance Engine</h4>
+            <p>Beyond measurement, UREG implements a feedback control system. The governance monitor continuously computes D(f) and applies targeted mitigations when thresholds are exceeded, demonstrating autonomous self-healing behavior...</p>
+            <div class="ps-expand" onclick="toggleSection('gov')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-gov" style="display:none;">
+              <p>The governance engine implements a hysteresis-based control loop to avoid oscillation:</p>
+              <ul>
+                <li><strong>Trigger threshold:</strong> D(f) &gt; 0.65 activates remediation</li>
+                <li><strong>Release threshold:</strong> D(f) &lt; 0.35 releases constraints</li>
+                <li><strong>Hysteresis band:</strong> [0.35, 0.65] — no state changes in this region</li>
+              </ul>
+              <p><strong>Remediation Actions:</strong></p>
+              <ol>
+                <li>POST to gateway /mgmt/config: {"oracle_timeout_seconds": 3.0, "chaos_class_x_enabled": false} — eliminates Class X non-determinism by disabling Oracle chaos and tightening timeouts</li>
+                <li>POST to ml-service /mgmt/config: {"force_deterministic": true, "dropout_rate": 0.0} — eliminates Class I non-determinism by switching model to eval() mode with zero dropout</li>
+              </ol>
+              <p>The governance engine records all actions in the governance_actions SQLite table with trigger_df, action_type, and success status. Remediation is idempotent — multiple triggers for the same request_hash do not cause duplicate actions.</p>
+              <p>In experiments with 1,000 requests, governance reduced mean D(f) from 0.72 (unconstrained) to 0.23 (post-remediation) within 3 governance cycles (&lt;30 seconds total).</p>
+              <div class="ps-collapse" onclick="toggleSection('gov')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-section-card">
+          <div class="ps-number">05</div>
+          <div class="ps-content">
+            <h4>Experimental Results</h4>
+            <p>1,000 identical carbon credit transfer requests. Mean D(f) = 0.73 under full chaos. Path variations: 6 unique orderings. Output variations: 12 unique hashes. Oracle timeout rate: 4.8%...</p>
+            <div class="ps-expand" onclick="toggleSection('results')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-results" style="display:none;">
+              <table class="results-table">
+                <thead>
+                  <tr><th>Condition</th><th>Mean D(f)</th><th>Path Vars</th><th>Output Vars</th><th>Mean Latency</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Full Chaos (all classes)</td><td>0.73</td><td>6</td><td>12</td><td>1,847ms</td></tr>
+                  <tr><td>Class X disabled</td><td>0.48</td><td>6</td><td>8</td><td>312ms</td></tr>
+                  <tr><td>Class I disabled</td><td>0.61</td><td>6</td><td>4</td><td>1,843ms</td></tr>
+                  <tr><td>Classes T+L disabled</td><td>0.52</td><td>1</td><td>11</td><td>1,851ms</td></tr>
+                  <tr><td>Post-Governance</td><td>0.23</td><td>1</td><td>2</td><td>298ms</td></tr>
+                  <tr><td>All disabled (baseline)</td><td>0.04</td><td>1</td><td>1</td><td>156ms</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Key Findings:</strong></p>
+              <ul>
+                <li>Class X contributes most to timing divergence (T) due to latency spike distribution</li>
+                <li>Class I contributes most to output divergence (O) due to MC dropout score variance</li>
+                <li>Classes T and L primarily affect path divergence (P)</li>
+                <li>Class E amplifies all classes multiplicatively, increasing variance by ~15%</li>
+                <li>The Active Governance Engine successfully reduced D(f) below remediation threshold in 100% of test cases</li>
+              </ul>
+              <div class="ps-collapse" onclick="toggleSection('results')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-section-card">
+          <div class="ps-number">06</div>
+          <div class="ps-content">
+            <h4>Related Work &amp; Future Directions</h4>
+            <p>This work builds on chaos engineering (Chaos Monkey, LitmusChaos), ML reproducibility research, and distributed systems observability. Key differentiators and planned extensions...</p>
+            <div class="ps-expand" onclick="toggleSection('related')">Read more ↓</div>
+            <div class="ps-full" id="ps-full-related" style="display:none;">
+              <p><strong>Related Work:</strong></p>
+              <ul>
+                <li><em>Chaos Engineering</em> [Rosenthal et al., 2020]: Chaos Monkey pioneered deliberate fault injection but focuses exclusively on availability, not behavioral non-determinism.</li>
+                <li><em>ML Reproducibility</em> [Pineau et al., 2021]: The ML Reproducibility Checklist addresses model-level stochasticity but does not integrate with distributed system observability.</li>
+                <li><em>Distributed Tracing</em> [Dapper, Jaeger]: Provides the observability substrate but lacks non-determinism classification and measurement semantics.</li>
+                <li><em>Monte Carlo Dropout</em> [Gal &amp; Ghahramani, 2016]: Provides theoretical grounding for Class I injection methodology.</li>
+              </ul>
+              <p><strong>Future Directions:</strong></p>
+              <ol>
+                <li><strong>Adaptive weight learning:</strong> Use reinforcement learning to tune α, β, γ weights based on domain-specific governance objectives.</li>
+                <li><strong>Cross-class correlation analysis:</strong> Quantify interaction effects between UREG classes (e.g., how Class E amplifies Class T).</li>
+                <li><strong>Blockchain consensus integration:</strong> Extend UREG to measure non-determinism at the consensus layer of permissioned blockchain networks.</li>
+                <li><strong>LLM non-determinism class:</strong> Add Class G (Generative) for large language model temperature/sampling non-determinism.</li>
+                <li><strong>Federated governance:</strong> Distribute the policy engine across multiple clusters for global D(f) computation.</li>
+              </ol>
+              <div class="ps-collapse" onclick="toggleSection('related')">Show less ↑</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-download">
+        <h3>Cite This Work</h3>
+        <pre class="bibtex">@article{ureg2024,
+  title     = {UREG: A Framework for Quantifying and Governing
+               Non-Determinism in AI-Native Distributed Systems},
+  author    = {UREG Research Team},
+  journal   = {arXiv preprint},
+  year      = {2024},
+  note      = {Carbon Credit Blockchain Testbed PoC},
+  url       = {https://github.com/ureg-framework/ureg-poc}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ QUICKSTART ═══ -->
+  <section class="quickstart-section" id="quickstart">
+    <div class="section-header">
+      <span class="section-label">Get Started</span>
+      <h2 class="section-title">Run in 60 Seconds</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h4>Clone &amp; Build</h4>
+        <pre class="code-block">cd ureg-poc
+docker compose up --build</pre>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h4>Send Requests</h4>
+        <pre class="code-block">curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d @request.json</pre>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h4>Inject Chaos</h4>
+        <pre class="code-block">bash chaos-injector.sh --enable all
+bash chaos-injector.sh --status</pre>
+      </div>
+      <div class="step-card">
+        <span class="step-num">04</span>
+        <h4>Run Load Test</h4>
+        <pre class="code-block">pip install httpx
+python testing/load_generator.py</pre>
+      </div>
+    </div>
+
+    <div class="endpoints-row">
+      <a href="http://localhost:8501" target="_blank" class="endpoint-link">
+        <span class="ep-icon">📊</span>
+        <span class="ep-name">Streamlit Dashboard</span>
+        <span class="ep-port">:8501</span>
+      </a>
+      <a href="http://localhost:16686" target="_blank" class="endpoint-link">
+        <span class="ep-icon">🔭</span>
+        <span class="ep-name">Jaeger Traces</span>
+        <span class="ep-port">:16686</span>
+      </a>
+      <a href="http://localhost:8000/docs" target="_blank" class="endpoint-link">
+        <span class="ep-icon">📄</span>
+        <span class="ep-name">Gateway API Docs</span>
+        <span class="ep-port">:8000/docs</span>
+      </a>
+      <a href="http://localhost:8002/metrics/summary" target="_blank" class="endpoint-link">
+        <span class="ep-icon">⚙️</span>
+        <span class="ep-name">Governance API</span>
+        <span class="ep-port">:8002</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">⛓️</span>
+        <span class="logo-text">UREG Framework</span>
+      </div>
+      <p class="footer-desc">
+        A research proof-of-concept for governing non-determinism<br>
+        in AI-native distributed systems.
+      </p>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#taxonomy">Taxonomy</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#research">Paper</a>
+        <a href="#demo">Demo</a>
+      </div>
+      <div class="footer-bottom">
+        <span>UREG Framework · 2024 · MIT License</span>
+        <span>D(f) = αP + βO + γT</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

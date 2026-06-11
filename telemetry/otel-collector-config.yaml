@@ -1,0 +1,66 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "0.0.0.0:4317"
+      http:
+        endpoint: "0.0.0.0:4318"
+
+processors:
+  batch:
+    timeout: 1s
+    send_batch_size: 1024
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+  # Attribute processor: enrich all spans with UREG metadata
+  attributes:
+    actions:
+      - key: ureg.version
+        value: "1.0.0"
+        action: insert
+
+exporters:
+  # Send to Jaeger for visualisation
+  otlp/jaeger:
+    endpoint: "jaeger:4317"
+    tls:
+      insecure: true
+
+  # Send to Governance Monitor for D(f) calculation
+  otlphttp/governance:
+    endpoint: "http://governance:8002"
+    tls:
+      insecure: true
+
+  # Prometheus metrics exposure
+  prometheus:
+    endpoint: "0.0.0.0:8888"
+    namespace: ureg
+
+  # Debug logging (low verbosity)
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: "0.0.0.0:13133"
+  zpages:
+    endpoint: "0.0.0.0:55679"
+
+service:
+  extensions: [health_check, zpages]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes, batch]
+      exporters: [otlp/jaeger, otlphttp/governance, debug]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus, debug]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [debug]

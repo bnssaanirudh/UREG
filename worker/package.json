@@ -1,0 +1,16 @@
+{
+  "name": "ureg-worker",
+  "version": "1.0.0",
+  "description": "UREG Mempool Validator — Class T and L Non-Determinism",
+  "main": "worker.js",
+  "dependencies": {
+    "express": "^4.19.2",
+    "@opentelemetry/api": "^1.8.0",
+    "@opentelemetry/sdk-node": "^0.51.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.51.1",
+    "@opentelemetry/instrumentation-express": "^0.40.1",
+    "@opentelemetry/instrumentation-http": "^0.51.1",
+    "@opentelemetry/resources": "^1.24.1",
+    "@opentelemetry/semantic-conventions": "^1.24.1"
+  }
+}

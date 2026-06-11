@@ -1,0 +1,161 @@
+version: "3.9"
+
+networks:
+  ureg-net:
+    driver: bridge
+
+volumes:
+  jaeger-data: {}
+  ureg-db: {}
+
+services:
+
+  # ─────────────────────────────────────────────────────────────────
+  # OPENTELEMETRY COLLECTOR
+  # ─────────────────────────────────────────────────────────────────
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.97.0
+    container_name: otel-collector
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./telemetry/otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"   # gRPC
+      - "4318:4318"   # HTTP
+      - "8888:8888"   # Prometheus metrics
+      - "55679:55679" # zpages
+    networks:
+      - ureg-net
+
+  # ─────────────────────────────────────────────────────────────────
+  # JAEGER — Distributed Trace Visualisation
+  # ─────────────────────────────────────────────────────────────────
+  jaeger:
+    image: jaegertracing/all-in-one:1.56
+    container_name: jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+      - SPAN_STORAGE_TYPE=memory
+    ports:
+      - "16686:16686" # Jaeger UI
+      - "14250:14250" # gRPC model
+      - "14268:14268" # HTTP collector
+    networks:
+      - ureg-net
+
+  # ─────────────────────────────────────────────────────────────────
+  # SERVICE A — API Gateway (FastAPI, Python 3.12)
+  # ─────────────────────────────────────────────────────────────────
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: ureg-gateway
+    environment:
+      - WORKER_URL=http://worker:3000
+      - ML_URL=http://ml-service:8001
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=ureg-gateway
+      - GOVERNANCE_URL=http://governance:8002
+      - CHAOS_CLASS_X=${CHAOS_CLASS_X:-on}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - otel-collector
+      - worker
+      - ml-service
+    networks:
+      - ureg-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+
+  # ─────────────────────────────────────────────────────────────────
+  # SERVICE B — Business Logic / Mempool Validator (Node.js)
+  # ─────────────────────────────────────────────────────────────────
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: ureg-worker
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_SERVICE_NAME=ureg-worker
+      - PORT=3000
+      - CHAOS_CLASS_T=${CHAOS_CLASS_T:-on}
+      - CHAOS_CLASS_L=${CHAOS_CLASS_L:-on}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - otel-collector
+    networks:
+      - ureg-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+
+  # ─────────────────────────────────────────────────────────────────
+  # SERVICE C — ML Fraud Detection (FastAPI + PyTorch)
+  # ─────────────────────────────────────────────────────────────────
+  ml-service:
+    build:
+      context: ./ml_service
+      dockerfile: Dockerfile
+    container_name: ureg-ml
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=ureg-ml
+      - CHAOS_CLASS_I=${CHAOS_CLASS_I:-on}
+    ports:
+      - "8001:8001"
+    depends_on:
+      - otel-collector
+    networks:
+      - ureg-net
+    # No CPU limit — intentional for Class E contrast
+
+  # ─────────────────────────────────────────────────────────────────
+  # GOVERNANCE — Monitor + Active Policy Engine + Streamlit Dashboard
+  # ─────────────────────────────────────────────────────────────────
+  governance:
+    build:
+      context: ./governance
+      dockerfile: Dockerfile
+    container_name: ureg-governance
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=ureg-governance
+      - GATEWAY_MGMT_URL=http://gateway:8000
+      - ML_MGMT_URL=http://ml-service:8001
+      - DB_PATH=/data/ureg.db
+    volumes:
+      - ureg-db:/data
+    ports:
+      - "8002:8002"   # Governance Monitor API
+      - "8501:8501"   # Streamlit Dashboard
+    depends_on:
+      - otel-collector
+    networks:
+      - ureg-net
+
+  # ─────────────────────────────────────────────────────────────────
+  # STRESS-NG — Environmental Non-Determinism (Class E)
+  # ─────────────────────────────────────────────────────────────────
+  stress-injector:
+    image: alexeiled/stress-ng:latest
+    container_name: ureg-stress
+    command: >
+      sh -c "while true; do
+        sleep $$(shuf -i 30-90 -n 1);
+        stress-ng --cpu 2 --timeout 30s --quiet;
+      done"
+    environment:
+      - CHAOS_CLASS_E=${CHAOS_CLASS_E:-on}
+    networks:
+      - ureg-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"

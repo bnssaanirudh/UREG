@@ -1,0 +1,25 @@
+# Intelligent + External combined condition
+# Both Class I and Class X are active simultaneously.
+
+condition_id: intelligent_external
+description: >
+  Classes I (intelligent/ML) and X (external) are active simultaneously.
+  This compound condition tests interaction between ML stochasticity
+  and Oracle upstream unreliability.
+
+classes:
+  X: true    # External — Oracle latency / timeout chaos
+  T: false
+  L: false
+  I: true    # Intelligent — Monte Carlo Dropout
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Both output divergence sources (Oracle fallback + ML variance) are active.
+  Governance remediation may suppress both: tightening Oracle timeout and
+  forcing ML to deterministic mode. Record governance_actions timestamps
+  to measure how quickly remediation triggers under compound conditions.

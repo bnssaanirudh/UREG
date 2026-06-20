@@ -1,0 +1,24 @@
+# Baseline condition — all non-determinism classes disabled
+# Use this as the control arm in every experiment.
+
+condition_id: baseline
+description: >
+  All five UREG non-determinism classes (X, T, L, I, E) are disabled.
+  The system operates in its most deterministic state.
+  This is the control arm against which all other conditions are compared.
+
+classes:
+  X: false   # External — Oracle latency / timeout chaos
+  T: false   # Temporal — async worker ordering
+  L: false   # Logical — concurrent counter (no locks)
+  I: false   # Intelligent — Monte Carlo Dropout
+  E: false   # Environmental — CPU stress injection
+
+governance_policy:
+  df_threshold: 0.65          # experimental; see README
+  remediation_enabled: false  # disabled in control arm
+
+notes: >
+  Warmup requests must be discarded before measurement.
+  Expected D(f) ≈ 0 under ideal conditions; small residual
+  values indicate platform baseline noise and should be recorded.

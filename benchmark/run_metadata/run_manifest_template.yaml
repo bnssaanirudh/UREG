@@ -1,0 +1,24 @@
+# Run Manifest Template
+# Copy this file for every new benchmark run, fill in all fields, and
+# commit it to benchmark/run_metadata/ BEFORE the run begins.
+# Run IDs are sequential and globally unique across all conditions.
+
+run_id: B-0001
+artifact_version: v0.1-poc-frozen
+git_commit: ""                   # fill in: git rev-parse --short HEAD
+container_image_digests: {}      # fill in: map of service -> digest string
+                                 # e.g. gateway: sha256:abc123...
+condition: baseline              # must match a filename in benchmark/conditions/
+condition_order: 1               # position in the experimental sequence (for carry-over analysis)
+random_seed: 42
+workload_profile: fixed_load_v1  # must match a filename in benchmark/workloads/
+warmup_runs: 5
+measured_repetitions: 30
+
+start_time_utc: ""               # ISO 8601, e.g. 2026-07-01T09:00:00Z
+end_time_utc: ""
+trace_export_path: ""            # Zenodo DOI or object-store URL for raw traces
+log_export_path: ""              # same for structured logs
+
+status: planned                  # planned | running | complete | failed | aborted
+notes: ""

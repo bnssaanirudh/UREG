@@ -1,0 +1,20 @@
+# Raw trace archives must NOT be committed to Git.
+# Store only checksums, metadata files, and download pointers here.
+# Upload large archives to Zenodo or an object store.
+
+# Ignore common trace archive formats
+*.tar.gz
+*.tar.zst
+*.zip
+*.parquet
+*.feather
+*.arrow
+
+# Allow metadata and checksum files
+!*.sha256
+!*.md5
+!*.json
+!*.yaml
+!*.yml
+!*.md
+!.gitkeep

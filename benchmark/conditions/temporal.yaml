@@ -1,0 +1,23 @@
+# Temporal condition — only Class T enabled
+# Async worker ordering is non-deterministic; all other classes disabled.
+
+condition_id: temporal
+description: >
+  Only Class T (temporal / async-ordering non-determinism) is active.
+  Worker coroutines A, B, C are dispatched concurrently and complete
+  in a random order each request.
+
+classes:
+  X: false
+  T: true    # Temporal — async worker ordering
+  L: false
+  I: false
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Observe executionOrder field in worker_result across repeated requests.
+  Expected: path_variations > 1, output_variations > 1 driven by ordering.

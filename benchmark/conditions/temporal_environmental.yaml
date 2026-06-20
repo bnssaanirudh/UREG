@@ -1,0 +1,24 @@
+# Temporal + Environmental combined condition
+# Both Class T and Class E are active simultaneously.
+
+condition_id: temporal_environmental
+description: >
+  Classes T (temporal) and E (environmental) are active simultaneously.
+  This compound condition tests interaction effects between async-ordering
+  non-determinism and CPU resource contention.
+
+classes:
+  X: false
+  T: true    # Temporal — async worker ordering
+  L: false
+  I: false
+  E: true    # Environmental — CPU stress injection
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Record both path_variations (T signal) and timing CV (E signal).
+  Compare D(f) against the sum of individual condition baselines to
+  assess super-additive or sub-additive interaction effects.

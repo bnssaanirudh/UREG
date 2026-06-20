@@ -1,0 +1,24 @@
+# Logical condition — only Class L enabled
+# Concurrent counter updates without locks cause lost updates.
+
+condition_id: logical
+description: >
+  Only Class L (logical / data-race non-determinism) is active.
+  Concurrent increments to the shared mempool counter proceed without
+  mutual exclusion, producing lost updates (actual_count < expected_count).
+
+classes:
+  X: false
+  T: false
+  L: true    # Logical — concurrent counter without locks
+  I: false
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Observe counter_result.lost_updates and race_detected fields.
+  Output divergence (O component of D(f)) is the primary signal.
+  Ensure concurrency level in workload is high enough to trigger races reliably.

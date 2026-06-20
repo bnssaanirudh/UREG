@@ -1,0 +1,24 @@
+# Intelligent condition — only Class I enabled
+# Monte Carlo Dropout produces stochastic fraud scores.
+
+condition_id: intelligent
+description: >
+  Only Class I (intelligent / ML stochasticity non-determinism) is active.
+  The fraud detector (Service C) runs with Monte Carlo Dropout enabled,
+  producing different fraud_scores and is_fraud decisions for identical inputs.
+
+classes:
+  X: false
+  T: false
+  L: false
+  I: true    # Intelligent — Monte Carlo Dropout
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Observe ml_result.fraud_score_variance across repeated identical requests.
+  Output divergence (O component) is the primary signal.
+  Disable via: POST /mgmt/config {"force_deterministic": true, "dropout_rate": 0.0}

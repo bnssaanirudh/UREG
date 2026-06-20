@@ -1,0 +1,24 @@
+# Environmental condition — only Class E enabled
+# CPU stress injection causes container resource contention.
+
+condition_id: environmental
+description: >
+  Only Class E (environmental non-determinism) is active.
+  The stress-injector applies CPU bursts that cause container-level
+  resource contention and timing variability.
+
+classes:
+  X: false
+  T: false
+  L: false
+  I: false
+  E: true    # Environmental — CPU stress injection
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Timing divergence (T component of D(f)) is the primary signal.
+  Other services should remain functionally deterministic.
+  Record host CPU utilisation alongside traces.

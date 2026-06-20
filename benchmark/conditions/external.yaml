@@ -1,0 +1,24 @@
+# External condition — only Class X enabled
+# Oracle latency spikes and HTTP 504 timeouts.
+
+condition_id: external
+description: >
+  Only Class X (external service non-determinism) is active.
+  The Oracle service introduces random latency spikes and occasionally
+  returns HTTP 504 timeouts, simulating upstream API unreliability.
+
+classes:
+  X: true    # External — Oracle latency / timeout chaos
+  T: false
+  L: false
+  I: false
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  Observe oracle_result.latency_class and delay_seconds variance.
+  Timing divergence (T component) and path divergence (P component)
+  are the primary signals (paths differ when 504 triggers fallback).

@@ -1,0 +1,24 @@
+# Temporal + External combined condition
+# Both Class T and Class X are active simultaneously.
+
+condition_id: temporal_external
+description: >
+  Classes T (temporal) and X (external) are active simultaneously.
+  This compound condition tests interaction between async-ordering
+  non-determinism and upstream Oracle latency / timeout chaos.
+
+classes:
+  X: true    # External — Oracle latency / timeout chaos
+  T: true    # Temporal — async worker ordering
+  L: false
+  I: false
+  E: false
+
+governance_policy:
+  df_threshold: 0.65
+  remediation_enabled: true
+
+notes: >
+  When Oracle returns 504, the gateway fallback path is taken, adding a
+  path divergence signal on top of the worker-ordering signal from Class T.
+  Compare D(f) with individual temporal and external runs to detect interaction.

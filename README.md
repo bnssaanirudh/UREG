@@ -8,11 +8,11 @@
 
 ## 🧬 What Is This?
 
-UREG is an experimental platform that deliberately injects and measures **five independent classes of software non-determinism** across a distributed microservice architecture. It proves the hypothesis:
+UREG is a controlled proof-of-concept testbed for injecting, observing, and measuring selected sources of non-deterministic behaviour in an AI-native distributed microservice architecture.
 
-> *Modern AI-native distributed systems exhibit multiple independent sources of non-determinism that propagate across architectural layers.*
+The platform is designed to support controlled experiments. It does not by itself establish prevalence, causal generality, or real-world effectiveness of UREG without the accompanying empirical study.
 
-Each request sent to the system — even with **identical inputs** — will produce **different outputs**, traverse **different execution paths**, and take **different amounts of time**. The Governance Layer measures all of this and computes a quantitative **Degree of Non-Determinism** score:
+The Governance Layer measures observed divergence and computes a quantitative **Degree of Non-Determinism** score:
 
 $$D(f) = \alpha \cdot P + \beta \cdot O + \gamma \cdot T \quad (0 \leq D(f) \leq 1)$$
 
@@ -78,7 +78,9 @@ $$D(f) = \underbrace{0.4 \cdot P}_{\text{path divergence}} + \underbrace{0.4 \cd
 - **O** — fraction of unique output hashes across identical requests  
 - **T** — normalised coefficient of variation of execution durations  
 
-When `D(f) > 0.65`, the **Active Governance Engine** automatically remediates by tightening Oracle timeouts and forcing the ML model into deterministic mode.
+> **Note:** The current score is an experimental prototype metric used for controlled benchmark analysis. Its calibration, sensitivity, and limitations will be evaluated empirically before it is presented as a validated determinism index.
+
+> **Note:** The 0.65 threshold is a configurable experimental policy setting, not a validated universal threshold. When `D(f) > 0.65`, the **Active Governance Engine** automatically remediates by tightening Oracle timeouts and forcing the ML model into deterministic mode.
 
 ---
 
@@ -206,7 +208,7 @@ A typical request response:
 
 ## 🛡️ Active Governance
 
-The Governance Monitor continuously monitors D(f). When it exceeds **0.65**:
+The Governance Monitor continuously monitors D(f). When it exceeds the configurable **0.65** threshold (an experimental policy setting, not a validated universal threshold):
 
 1. **Tightens the API Gateway oracle timeout** from 12s → 3s (reduces Class X severity)
 2. **Forces ML into `model.eval()` mode** with `dropout_rate=0.0` (eliminates Class I)

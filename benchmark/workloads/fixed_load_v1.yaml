@@ -1,0 +1,38 @@
+# Fixed Load Workload Profile v1
+# A constant, reproducible load profile for all benchmark runs.
+
+workload_id: fixed_load_v1
+version: "1.0"
+description: >
+  A fixed-rate, fixed-duration load profile used as the standard workload
+  for all UREG benchmark experiments. Designed to produce a stable and
+  reproducible request stream so that variability in outputs can be
+  attributed to non-determinism conditions, not to load fluctuations.
+
+request_profile:
+  endpoint: POST /predict
+  payload_template: testing/load_generator.py   # uses fixed seed payload
+  target_rps: 10                                 # requests per second
+  total_requests: 300                            # 30 s at 10 rps
+  concurrency: 5                                 # parallel workers
+  timeout_per_request_s: 30
+
+warmup:
+  requests: 5
+  discard_traces: true    # warmup traces must not be included in analysis
+
+measurement:
+  repetitions: 30
+  random_seed: 42         # must be fixed per run; recorded in manifest
+
+collection:
+  export_traces: true
+  export_logs: true
+  governance_poll_interval_s: 1
+
+notes: >
+  Do not alter this file between experiment conditions.
+  If the workload must change, create a new version (fixed_load_v2.yaml)
+  and reference it explicitly in the run manifest.
+  Large raw trace archives must NOT be committed to Git;
+  store checksums here and upload data to Zenodo / object store.
